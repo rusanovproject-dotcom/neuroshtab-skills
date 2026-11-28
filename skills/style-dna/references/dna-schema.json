@@ -1,0 +1,351 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://style-dna.dev/schemas/dna-schema.json",
+  "title": "Design DNA",
+  "description": "Схема извлечённого Design DNA одной картинки или карусели. Два слоя ДНК: image_gen_dna — для генерации изображений, machine_tokens — для код-вёрстки. Каждое неочевидное поле несёт confidence и source, чтобы отличать факт (пиксели) от догадки (vision).",
+  "type": "object",
+  "required": ["slug", "name", "mood", "palette", "typography", "layout", "version"],
+  "properties": {
+    "slug": {
+      "type": "string",
+      "description": "Машинный идентификатор стиля, kebab-case. Пример: neon-cutout-dark",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "name": {
+      "type": "string",
+      "description": "Человекочитаемое имя стиля"
+    },
+    "source": {
+      "type": "object",
+      "description": "Откуда извлечён стиль",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["single", "carousel"],
+          "description": "Одна картинка или карусель из нескольких"
+        },
+        "slides": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Число слайдов, если carousel"
+        },
+        "files": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Имена исходных файлов (без путей и личных данных)"
+        },
+        "captured": {
+          "type": "string",
+          "description": "Дата захвата, ISO 8601 (YYYY-MM-DD)"
+        },
+        "origin_note": {
+          "type": "string",
+          "description": "Краткая обезличенная заметка об источнике"
+        }
+      }
+    },
+    "mood": {
+      "type": "array",
+      "description": "3-6 слов настроения. Пример: дерзкий, тёмный, технологичный",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "one_liner": {
+      "type": "string",
+      "description": "Одна фраза — суть стиля"
+    },
+    "palette": {
+      "type": "object",
+      "description": "Палитра. ИСТОЧНИК ИСТИНЫ — пиксельный экстрактор (K-means), а не глаз.",
+      "required": ["source", "confidence", "colors"],
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": ["pixels", "vision"],
+          "description": "pixels — из K-means экстрактора (доверять); vision — на глаз (помечать low)"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": ["high", "medium", "low"]
+        },
+        "colors": {
+          "type": "array",
+          "description": "Цвета с ролью и долей площади. Доминанта по площади — обычно фон, редкий насыщенный — акцент.",
+          "items": {
+            "type": "object",
+            "required": ["role", "hex", "pct"],
+            "properties": {
+              "role": {
+                "type": "string",
+                "description": "Роль цвета: bg / surface / text / accent / accent-secondary / muted / line и т.п."
+              },
+              "hex": {
+                "type": "string",
+                "description": "HEX из экстрактора",
+                "pattern": "^#([0-9a-fA-F]{6})$"
+              },
+              "rgb": {
+                "type": "array",
+                "description": "RGB-триплет 0-255",
+                "items": { "type": "integer", "minimum": 0, "maximum": 255 },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "pct": {
+                "type": "number",
+                "description": "Доля площади в процентах",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "note": {
+                "type": "string",
+                "description": "Где и как используется"
+              }
+            }
+          },
+          "minItems": 1
+        },
+        "tertiary": {
+          "type": "array",
+          "description": "Опциональные второстепенные цвета",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "typography": {
+      "type": "object",
+      "description": "Типографика по ролям. По растру определяется только КЛАСС шрифта — не конкретное семейство.",
+      "properties": {
+        "headline": { "$ref": "#/$defs/typeRole" },
+        "body": { "$ref": "#/$defs/typeRole" },
+        "annotation": { "$ref": "#/$defs/typeRole" }
+      },
+      "additionalProperties": { "$ref": "#/$defs/typeRole" }
+    },
+    "layout": {
+      "type": "object",
+      "description": "Композиция и плотность",
+      "required": ["source", "confidence"],
+      "properties": {
+        "source": { "type": "string", "enum": ["pixels", "vision", "inferred"] },
+        "confidence": { "type": "string", "enum": ["high", "medium", "low"] },
+        "format": {
+          "type": "string",
+          "description": "Соотношение/формат. Пример: 4:5, 1:1, 9:16"
+        },
+        "composition": {
+          "type": "string",
+          "description": "Как устроена сцена: герой слева, текст справа и т.п."
+        },
+        "structure": {
+          "type": "string",
+          "description": "Сетка/блоки/потоки"
+        },
+        "density": {
+          "type": "string",
+          "enum": ["airy", "balanced", "dense"],
+          "description": "Воздух vs плотность"
+        },
+        "alignment": {
+          "type": "string",
+          "description": "Выравнивание: left / center / mixed"
+        }
+      }
+    },
+    "machine_tokens": {
+      "type": "object",
+      "description": "СЛОЙ ДЛЯ КОДА. Токены вёрстки — то, чем рендерит HTML/CSS, а не картинка.",
+      "properties": {
+        "spacing_scale": {
+          "type": "array",
+          "description": "Шкала отступов, кратная 4/8. Пример: [4, 8, 16, 24, 40]",
+          "items": { "type": "number" }
+        },
+        "radii": {
+          "type": "object",
+          "description": "Радиусы скруглений по именам. Пример: {sm: 4, md: 12, pill: 999}",
+          "additionalProperties": { "type": "number" }
+        },
+        "shadows": {
+          "type": "object",
+          "description": "Тени по именам, CSS-значения",
+          "additionalProperties": { "type": "string" }
+        },
+        "borders": {
+          "description": "Описание границ (толщина, цвет, стиль)",
+          "type": ["string", "object"]
+        },
+        "text_highlight": {
+          "description": "Как подсвечивается текст: маркер, подложка, цвет",
+          "type": ["string", "object"]
+        },
+        "breakpoints": {
+          "type": "object",
+          "description": "Брейкпоинты по именам. Пример: {sm: 640, md: 768, lg: 1024}",
+          "additionalProperties": { "type": "number" }
+        }
+      }
+    },
+    "image_gen_dna": {
+      "type": "object",
+      "description": "СЛОЙ ДЛЯ ГЕНЕРАЦИИ ИЗОБРАЖЕНИЙ. Ядро промпта для image-gen модели.",
+      "properties": {
+        "medium": {
+          "type": "string",
+          "description": "Медиум/техника: фотоколлаж, 3D-рендер, флэт-иллюстрация, cutout"
+        },
+        "style_keywords": {
+          "type": "array",
+          "description": "Ключевые слова стиля для промпта",
+          "items": { "type": "string" }
+        },
+        "subjects": {
+          "description": "Типичные субъекты/объекты сцены",
+          "type": ["string", "array"]
+        },
+        "lighting": {
+          "type": "string",
+          "description": "Свет: жёсткий контраст, неон, рассеянный"
+        },
+        "texture": {
+          "type": "string",
+          "description": "Текстура: зерно, гранж, чистый вектор"
+        },
+        "composition": {
+          "type": "string",
+          "description": "Композиция кадра"
+        },
+        "detail_level": {
+          "type": "string",
+          "description": "Уровень детализации: минимализм / умеренный / богатый"
+        },
+        "negative": {
+          "type": "array",
+          "description": "Чего избегать в генерации",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "carousel_grammar": {
+      "type": "object",
+      "description": "НОВЫЙ слой. Грамматика карусели: связность держит сигнатура (постоянное), живость даёт вариация (меняющееся).",
+      "properties": {
+        "slide_roles": {
+          "type": "array",
+          "description": "Роли слайдов по порядку",
+          "items": {
+            "type": "object",
+            "properties": {
+              "n": { "type": "integer", "minimum": 1, "description": "Номер слайда" },
+              "role": {
+                "type": "string",
+                "description": "Роль: hook / problem / turn / proof / takeaway / cta"
+              },
+              "bg": { "type": "string", "description": "Фон слайда: тёмный / светлый / hex" },
+              "accent": { "type": "string", "description": "Акцент слайда" },
+              "density": {
+                "type": "string",
+                "enum": ["airy", "balanced", "dense"]
+              },
+              "text_treatment": {
+                "type": "string",
+                "description": "Приём текста: заголовок-весь-экран, подсветка 2-3 слов, зачёркивание мифа, галочки/кресты"
+              }
+            }
+          }
+        },
+        "constant_signature": {
+          "type": "array",
+          "description": "Что НЕ меняется между слайдами (держит связность): главный неон-акцент, текстура, типографика, рукописные пометки, cutout-герой",
+          "items": { "type": "string" }
+        },
+        "variable_axes": {
+          "type": "array",
+          "description": "Что МЕНЯЕТСЯ по ходу (даёт живость): bg тёмный↔светлый, accent главный↔вторичный, density, способ выделения текста",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "devices_and_motifs": {
+      "type": "array",
+      "description": "Фирменные приёмы и мотивы: рукописные стрелки, маркер, рамки, повторяющиеся знаки",
+      "items": { "type": "string" }
+    },
+    "assumptions": {
+      "type": "array",
+      "description": "Всё, что помечено confidence: low или выведено догадкой (inferred) — сюда, явным списком",
+      "items": { "type": "string" }
+    },
+    "verification": {
+      "type": "object",
+      "description": "Самопроверка после извлечения",
+      "properties": {
+        "palette_delta_pct": {
+          "type": "number",
+          "description": "Расхождение палитры ДНК с повторным замером пикселей, %"
+        },
+        "vision_match_score": {
+          "type": "number",
+          "description": "Оценка совпадения ДНК с картинкой на self-critique, 0-100",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "verified_at": {
+          "type": "string",
+          "description": "Когда проверено, ISO 8601"
+        }
+      }
+    },
+    "version": {
+      "type": "integer",
+      "description": "Версия ДНК-файла, инкремент при каждом пересоздании",
+      "minimum": 1
+    }
+  },
+  "$defs": {
+    "typeRole": {
+      "type": "object",
+      "description": "Одна типографическая роль. По растру определяется только класс + кандидаты, не точное семейство.",
+      "properties": {
+        "class": {
+          "type": "string",
+          "enum": [
+            "geometric-sans",
+            "humanist-sans",
+            "grotesque",
+            "serif",
+            "slab",
+            "mono",
+            "display"
+          ],
+          "description": "Класс шрифта — единственное, что надёжно читается по растру"
+        },
+        "weight": {
+          "description": "Насыщенность: light / regular / medium / bold / black или 100-900",
+          "type": ["string", "integer"]
+        },
+        "case": {
+          "type": "string",
+          "description": "Регистр: UPPERCASE / Title / sentence / mixed"
+        },
+        "treatment": {
+          "type": "string",
+          "description": "Обработка: трекинг, наклон, обводка, тень"
+        },
+        "candidates": {
+          "type": "array",
+          "description": "2-3 веб-кандидата подходящего семейства",
+          "items": { "type": "string" }
+        },
+        "source": {
+          "type": "string",
+          "enum": ["pixels", "vision", "inferred"]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": ["high", "medium", "low"]
+        }
+      }
+    }
+  }
+}

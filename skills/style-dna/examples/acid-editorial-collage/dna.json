@@ -1,0 +1,239 @@
+{
+  "slug": "acid-editorial-collage",
+  "name": "Acid Editorial Collage",
+  "source": {
+    "type": "carousel",
+    "slides": 6,
+    "files": [
+      "slide-01.jpg",
+      "slide-02.jpg",
+      "slide-03.jpg",
+      "slide-04.jpg",
+      "slide-05.jpg",
+      "slide-06.jpg"
+    ],
+    "captured": "2026-06-02",
+    "origin_note": "Exposé-style educational carousel — debunking infotainment collage. Generalized example, not tied to any real account or person."
+  },
+  "mood": ["loud", "investigative", "raw", "editorial", "punchy", "street"],
+  "one_liner": "Acid-neon exposé collage — torn newsprint, typewriter body, a black-and-white cutout hero, and one screaming green accent.",
+  "palette": {
+    "source": "pixels",
+    "confidence": "high",
+    "colors": [
+      {
+        "role": "bg",
+        "hex": "#141414",
+        "rgb": [20, 20, 20],
+        "pct": 46.0,
+        "note": "Ink — dominant background of dark slides"
+      },
+      {
+        "role": "bg-light",
+        "hex": "#E8E7E3",
+        "rgb": [232, 231, 227],
+        "pct": 38.0,
+        "note": "Paper — background of light slides"
+      },
+      {
+        "role": "muted",
+        "hex": "#A1A19F",
+        "rgb": [161, 161, 159],
+        "pct": 17.0,
+        "note": "Concrete grey — newsprint fills, halftone midtones"
+      },
+      {
+        "role": "shadow",
+        "hex": "#5A5959",
+        "rgb": [90, 89, 89],
+        "pct": 9.0,
+        "note": "Soft shadow grey under cutouts and cards"
+      },
+      {
+        "role": "accent",
+        "hex": "#C6F250",
+        "rgb": [198, 242, 80],
+        "pct": 7.0,
+        "note": "Acid neon-green — the signature; highlights, marks, CTA plates"
+      },
+      {
+        "role": "surface",
+        "hex": "#D6C9B1",
+        "rgb": [214, 201, 177],
+        "pct": 3.0,
+        "note": "Kraft — taped paper scraps, info cards"
+      },
+      {
+        "role": "accent-secondary",
+        "hex": "#E8732A",
+        "rgb": [232, 115, 42],
+        "pct": 1.5,
+        "note": "Orange — the reversal/alarm accent, used sparingly on the turn slide"
+      }
+    ]
+  },
+  "typography": {
+    "headline": {
+      "class": "display",
+      "weight": "black",
+      "case": "UPPERCASE",
+      "treatment": "heavy condensed grotesque, sometimes filled or highlighted with the neon green",
+      "candidates": ["Impact", "Anton", "Druk"],
+      "source": "vision",
+      "confidence": "medium"
+    },
+    "body": {
+      "class": "mono",
+      "weight": "regular",
+      "case": "sentence",
+      "treatment": "typewriter feel; key words lit up with a neon highlight",
+      "candidates": ["Courier", "Courier Prime", "Space Mono"],
+      "source": "vision",
+      "confidence": "medium"
+    },
+    "annotation": {
+      "class": "display",
+      "weight": "regular",
+      "case": "mixed",
+      "treatment": "handwritten marker scrawl",
+      "candidates": ["Permanent Marker", "Caveat"],
+      "source": "vision",
+      "confidence": "medium"
+    }
+  },
+  "layout": {
+    "source": "vision",
+    "confidence": "high",
+    "format": "4:5",
+    "composition": "Collage — cutout hero anchored off-center, torn paper and cards layered around, generous empty zones",
+    "structure": "Layered collage rather than a strict grid; one focal block per slide",
+    "density": "balanced",
+    "alignment": "mixed"
+  },
+  "machine_tokens": {
+    "spacing_scale": [4, 8, 16, 24, 40, 64],
+    "radii": {
+      "sm": 2,
+      "md": 6,
+      "card": 4
+    },
+    "shadows": {
+      "cutout": "6px 6px 0 rgba(20,20,20,0.35)",
+      "card": "3px 4px 12px rgba(20,20,20,0.25)"
+    },
+    "borders": "Rough 2–3px strokes around cutouts; torn deckled edges on paper scraps",
+    "text_highlight": {
+      "key_words": "neon-green marker band behind word (#C6F250)",
+      "myth_strike": "orange strikethrough (#E8732A)"
+    },
+    "breakpoints": {
+      "slide": 1080
+    }
+  },
+  "image_gen_dna": {
+    "medium": "photo-collage with cutout and newsprint elements",
+    "style_keywords": [
+      "acid neon-green accent",
+      "torn newspaper collage",
+      "black-and-white cutout hero with rough outline",
+      "halftone and film grain",
+      "handwritten marker arrows",
+      "taped kraft scraps",
+      "raw editorial exposé energy"
+    ],
+    "subjects": "a single black-and-white cutout figure as the hero, surrounded by torn paper scraps, info cards, marker scrawls",
+    "lighting": "hard contrast, flat editorial light; the neon green reads as a glow against dark",
+    "texture": "film grain, halftone dots, rough torn paper edges",
+    "composition": "one hero off-center, layered scraps around, 30–40% of the frame left empty",
+    "detail_level": "moderate — collage layers but never cluttered",
+    "negative": [
+      "smooth corporate gradients",
+      "clean vector flat illustration",
+      "pastel palettes",
+      "more than one hero figure",
+      "frame crammed edge to edge",
+      "all decorative devices used at once"
+    ]
+  },
+  "carousel_grammar": {
+    "slide_roles": [
+      {
+        "n": 1,
+        "role": "hook",
+        "bg": "dark newsprint grey",
+        "accent": "neon-green",
+        "density": "dense",
+        "text_treatment": "huge filled headline owning the whole frame"
+      },
+      {
+        "n": 2,
+        "role": "problem",
+        "bg": "light paper",
+        "accent": "neon-green",
+        "density": "balanced",
+        "text_treatment": "myth stated; 2–3 key words lit with neon highlight"
+      },
+      {
+        "n": 3,
+        "role": "turn",
+        "bg": "black",
+        "accent": "orange",
+        "density": "dense",
+        "text_treatment": "white condensed headline + orange strikethrough over the myth"
+      },
+      {
+        "n": 4,
+        "role": "proof",
+        "bg": "split / lighter",
+        "accent": "neon-green",
+        "density": "balanced",
+        "text_treatment": "checkmarks ✓ on a taped info card"
+      },
+      {
+        "n": 5,
+        "role": "takeaway",
+        "bg": "light paper",
+        "accent": "neon-green",
+        "density": "balanced",
+        "text_treatment": "neon highlight + one large pointed question"
+      },
+      {
+        "n": 6,
+        "role": "cta",
+        "bg": "dark with a neon-green brush stroke",
+        "accent": "neon-green",
+        "density": "balanced",
+        "text_treatment": "CTA plate"
+      }
+    ],
+    "constant_signature": [
+      "acid neon-green #C6F250 as the recurring accent",
+      "typewriter monospace body",
+      "torn newspaper + film grain + halftone texture",
+      "handwritten marker arrows",
+      "black-and-white cutout hero"
+    ],
+    "variable_axes": [
+      "background: dark ↔ light",
+      "accent: neon-green ↔ orange",
+      "density across slides",
+      "text emphasis: neon highlight ↔ orange strikethrough ↔ checkmarks"
+    ]
+  },
+  "devices_and_motifs": [
+    "handwritten marker arrows",
+    "strips of tape",
+    "torn newspaper",
+    "film grain / halftone",
+    "black-and-white cutout hero with rough outline",
+    "police / caution tape",
+    "emoji stickers",
+    "mock Latin rubber stamps"
+  ],
+  "assumptions": [
+    "Exact font families are a hypothesis — only the type class is read from the raster; Impact/Anton/Druk and Courier are candidates, not confirmed.",
+    "Density is 'balanced' WITH air on purpose — this style is NOT maximalist; the empty 30–40% is load-bearing, do not fill it.",
+    "Palette percentages are aggregated across the 6 slides; per-slide share varies (dark slides skew to ink, light slides to paper)."
+  ],
+  "version": 1
+}
