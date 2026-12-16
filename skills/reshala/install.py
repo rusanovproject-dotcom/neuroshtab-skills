@@ -15,6 +15,8 @@ from zipfile import ZipFile, BadZipFile
 HOME_REPO = "rusanovproject-dotcom/neuroshtab-skills"
 CORE = ("reshala", "reshala-root-cause-analysis")
 OLD = "b9586776f90af38964042a3d32daecc41a4fedec2c1e76640f17f225eda1a852"
+# Unmodified GitHub release 8f60435. User changes must stop automatic replacement.
+PREVIOUS_LOCK = "83486a6ba7d8915a34a4925c901b82809656b85e68e9541e079706eade84b766"
 POLICY = b"policy:\n  allow_implicit_invocation: false\n"
 META = "agents/openai.yaml"
 RECEIPT = ".reshala-source"
@@ -118,6 +120,15 @@ def state(target, hashes):
     text = skill.read_bytes()
     if target.name == "reshala" and sha(text) == OLD:
         return "legacy"
+    lock = target / "core-lock.json"
+    if target.name == "reshala" and not lock.is_symlink() and lock.is_file():
+        data = lock.read_bytes()
+        if sha(data) == PREVIOUS_LOCK and hashes.get(lock.name) != PREVIOUS_LOCK:
+            for rel, digest in json.loads(data)["reshala"].items():
+                item = target / safe_name(rel)
+                if item.resolve() != item or not item.is_file() or sha(item.read_bytes()) != digest:
+                    return "conflict"
+            return "legacy"
     for path, digest in hashes.items():
         p = target / path
         if p.resolve() != p or not p.is_file() or sha(p.read_bytes()) != digest:
@@ -195,7 +206,7 @@ def main():
     hashes = expected(groups, own)
     states = {n: state(skills / n, h) for n, h in hashes.items()}
     labels = {"new": "отсутствует" if args.check else "установить", "user": "своя версия, сохранить",
-              "legacy": "версия ZIP 1.0, обновить с резервной копией",
+              "legacy": "предыдущая версия, обновить с резервной копией",
               "conflict": "конфликт, не трогаю", "same": "уже есть"}
     print("Решала · 15 навыков ·", skills)
     for title, names in [(HOME_REPO, CORE)] + [(r+" @ "+g["commit"][:10],g["skills"]) for r,g in groups.items()]:
