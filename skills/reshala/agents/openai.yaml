@@ -1,0 +1,6 @@
+interface:
+  display_name: "Решала"
+  short_description: "От запутанной задачи до проверенного решения"
+  default_prompt: "Помоги через $reshala разобраться, где я застрял, и сделай первый полезный результат."
+policy:
+  allow_implicit_invocation: true
