@@ -1,12 +1,12 @@
 {
   "reshala": {
     "README.md": "b135c5e5f8bee17953341cb908b2f31473ca4a44bf61ebc5c6ec1a321b6cb0fd",
-    "SKILL.md": "78bcc672f1ee3b5691866f25d648147ff201ce2b03df0d0499c1eafd18de2b3c",
+    "SKILL.md": "2aff61870c77f43cb8a4d39dc5b10d689dcdbdec528d5223d6378c4c7ef73cc7",
     "agents/openai.yaml": "867517d0b8cbf935cc47c1a325bd6643e8f0eedae08abb97eeb5a786ff4dca6a",
     "demo/CASE.txt": "40a3cb670557b5323579e16c178d642bd37382d18dacbb402c3f75a06e17722c",
     "demo/funnel.csv": "39669bba3862dbb2f6fd479cab0d4b4d927668d97e6a4e306ad8964c3bb38794",
     "dependencies.json": "e3dc76d63b358577d1add23684396686daf53449e8ab87adbb27319e306cc2bb",
-    "install.py": "7236fbf0a7dc1239a96ef2fcc38d6a319ea3cfc83e77034592e3f84eca0fb3bd",
+    "install.py": "db12b2af52f09e31ee03b1b307ec4a8b42289b7bc3143efc7296117d845d53cd",
     "references/analytics.md": "c8aede1162f238d8e9ff650dc14a4148b6368765921110194fa49c3b55bcdbb4",
     "references/brainstorming.md": "846d365062ef3698d824f04e53ebc2ffb08149780ea415828fe8ee83da876d33",
     "references/emails.md": "cafbb792283bf75d395f7badc07dfc59b65b5c8d535cc5955756589ff4048b43",
