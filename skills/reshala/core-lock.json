@@ -1,0 +1,28 @@
+{
+  "reshala": {
+    "README.md": "b135c5e5f8bee17953341cb908b2f31473ca4a44bf61ebc5c6ec1a321b6cb0fd",
+    "SKILL.md": "78bcc672f1ee3b5691866f25d648147ff201ce2b03df0d0499c1eafd18de2b3c",
+    "agents/openai.yaml": "867517d0b8cbf935cc47c1a325bd6643e8f0eedae08abb97eeb5a786ff4dca6a",
+    "demo/CASE.txt": "40a3cb670557b5323579e16c178d642bd37382d18dacbb402c3f75a06e17722c",
+    "demo/funnel.csv": "39669bba3862dbb2f6fd479cab0d4b4d927668d97e6a4e306ad8964c3bb38794",
+    "dependencies.json": "e3dc76d63b358577d1add23684396686daf53449e8ab87adbb27319e306cc2bb",
+    "install.py": "7236fbf0a7dc1239a96ef2fcc38d6a319ea3cfc83e77034592e3f84eca0fb3bd",
+    "references/analytics.md": "c8aede1162f238d8e9ff650dc14a4148b6368765921110194fa49c3b55bcdbb4",
+    "references/brainstorming.md": "846d365062ef3698d824f04e53ebc2ffb08149780ea415828fe8ee83da876d33",
+    "references/emails.md": "cafbb792283bf75d395f7badc07dfc59b65b5c8d535cc5955756589ff4048b43",
+    "references/free-tools.md": "323059e5f2bc23ab34f31b8bcf0e8167cbf4b0c54d3b728fe3105c59e80b8790",
+    "references/grilling.md": "d055801c8d2fcf9191accb3c1e23847e24a565de4a6dc1e7ba240319b7b4e74e",
+    "references/opportunity-solution-tree.md": "16ff281902cb020dc27036fa815fe8a66d8e30343d7803e53c9783106ce1a309",
+    "references/pre-mortem.md": "83e8346763ea18e279e856cefbdb931a96e5838b5dd131e27c49e749c51f3322",
+    "references/prioritize-assumptions.md": "20b891b3db4a0d1143490fa1b8c4e74d94f7a2513cf1bd128c011ad2d360a34d",
+    "references/prototype.md": "a136050810d400ba25dca808128e171b332f34f6a135ed9466d3b050657154b0",
+    "references/research.md": "17ee4bf6dad9f0c9ed426f47ca4f120ce0d4c7b7a084d81841260cffe6071582",
+    "references/strategy-red-team.md": "3e006378b2160db218c628f820f01c777cfb3d0d4ce3f9d5086fa3d27d757425",
+    "references/verification-before-completion.md": "0c1837baffb6d24551a439258b0ef55b28112815d64438d6f1121f7e53819f00",
+    "references/wayfinder.md": "523206fa977b0ba1a325aa2865676be0b898bedf58c2ea022bf072dce3d06218"
+  },
+  "reshala-root-cause-analysis": {
+    "SKILL.md": "2f71c441283ab14092bbc4a517e87872f68b6f64fa15ffffc0d88f4b6e7328f9",
+    "agents/openai.yaml": "32a37b1170917605ad8ef9c01055777dad127cda12760acbefd3bb2c3b75d962"
+  }
+}

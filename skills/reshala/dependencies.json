@@ -1,0 +1,142 @@
+{
+  "coreyhaines31/marketingskills": {
+    "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+    "license_sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591",
+    "skills": {
+      "analytics": {
+        "codex_metadata_sha256": "a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94",
+        "files": {
+          "SKILL.md": "4b22b0ff4faa00f61181f4fee37fe864c796187a4b9b41af4c757ec2a9e46d24",
+          "evals/evals.json": "526f4bf20cedca26906dd0c3dfb6ae67de3f5b17977eb426820ca406c5ce0e59",
+          "references/event-library.md": "c60e3e145e6b06258570350b614913ed9150143b4494a71396abaef479502b05",
+          "references/ga4-implementation.md": "a5715de092984fc148b1825f1edc7730813452876f991819c219b477ef03ed6d",
+          "references/gtm-implementation.md": "0b161102de710c978cc2ac52c78c79f32e184bc028aa946eba18e777d7a60d64"
+        },
+        "path": "skills/analytics"
+      },
+      "emails": {
+        "codex_metadata_sha256": "a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94",
+        "files": {
+          "SKILL.md": "55ad75cc551d37f1d22e809e4dfb77e85b9888b5ae348baf988ef305a777ef0c",
+          "evals/evals.json": "b90182c8b6edbb866ef82ad022db3d2fe8598e7329469117fb39edd9ab069f67",
+          "references/copy-guidelines.md": "c0295eead3210e7ffb214f545a960ffcc126b211732f1b468776fbb84cf720e5",
+          "references/email-types.md": "a5dd4f0555a7b21d2ff426948d15657825b9d16265652563f5e272d2e1879bfd",
+          "references/price-change-sequence.md": "d8c761814d0664467b9e3332441e8c9a155fcf6030c4148bd0c130cb39562357",
+          "references/sequence-templates.md": "f8f318f10e29abcd009cbee29e2bd178981d96c973099b508d30af6c10ab8d79"
+        },
+        "path": "skills/emails"
+      },
+      "free-tools": {
+        "codex_metadata_sha256": "a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94",
+        "files": {
+          "SKILL.md": "cf89ce128533b0029bcb99270b2e7c9ed13746e11dfd7abb572f9667b2818040",
+          "evals/evals.json": "240282a81d7a91c335da86d184e3a1ac2dddd5e286505c4177bcd88c96e67990",
+          "references/tool-benchmarks.md": "7416869dba463a40341e62d3dff70374c0ce6aafee9948ea6d10d44ed4ea82f1",
+          "references/tool-types.md": "3869418a784ec94e95528dbe3f39cd2571cff6f7649e5e0be28d675be61d5a3f"
+        },
+        "path": "skills/free-tools"
+      }
+    }
+  },
+  "mattpocock/skills": {
+    "commit": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+    "license_sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+    "skills": {
+      "grilling": {
+        "codex_metadata_sha256": "43ba1da595c9516a716a38542fa6e4e1faad021f4b9861c669c332e3f555a5f4",
+        "files": {
+          "SKILL.md": "f0596f6b01bf15857a2f237f1243cb70e38663d6bf44f13955c83fb0263ca5bb",
+          "agents/openai.yaml": "1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b"
+        },
+        "path": "skills/productivity/grilling"
+      },
+      "prototype": {
+        "codex_metadata_sha256": "6b2d4fa3345bda08b144147a563dafeb1e42d7bd47898d1c21f1493845f22d6a",
+        "files": {
+          "LOGIC.md": "f61c7d249e786a79ef289018901c348271e1798dd0b0bc5607b5c6f4d4a01ab9",
+          "SKILL.md": "04a5df3294f0af9d45607555c356cb80853ae13c6e93cfa5eb7eb8f8e22aff7a",
+          "UI.md": "723211e878acbc7b6ff09755263f3295cde724ba902ff0064da41eed51d45ad3",
+          "agents/openai.yaml": "5af65e43ab41a350436697b81e27b7f848d36782043b73c322bb2c9fa9cc55dc"
+        },
+        "path": "skills/engineering/prototype"
+      },
+      "research": {
+        "codex_metadata_sha256": "fd37df5265c46fcb3b199622582b47ba6548d6525f6c0ae7f6453caa873a45dc",
+        "files": {
+          "SKILL.md": "1f629e18ab899412683bc6a1c4efb4339999e27c2fdac328f26ee10a8c031d33",
+          "agents/openai.yaml": "9b4c470d63221c1f68f22df70b83e2f12401b317babe0d1b7b5f24a974474d0d"
+        },
+        "path": "skills/engineering/research"
+      },
+      "wayfinder": {
+        "codex_metadata_sha256": "88bc81a11a6d52ac67aeaa76b8b619e387020d47c5133a4dd4927fd15c4ad073",
+        "files": {
+          "SKILL.md": "ef9b0a18d1300f0b5ffbda6c70e6c040b222b5d59deefd433963d34d428cfa5a",
+          "agents/openai.yaml": "88bc81a11a6d52ac67aeaa76b8b619e387020d47c5133a4dd4927fd15c4ad073"
+        },
+        "path": "skills/engineering/wayfinder"
+      }
+    }
+  },
+  "obra/superpowers": {
+    "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+    "license_sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
+    "skills": {
+      "brainstorming": {
+        "codex_metadata_sha256": "a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94",
+        "files": {
+          "SKILL.md": "76fc1645fc9f1d0945e523808d7cbcc4df5edc03dfa6b634f52bc20d7f7733d3",
+          "builder-check-prompt.md": "36d51a4723d6f0a3ce5811a0ea3b3a8424f07533947e1355f5d8cb8cce40c55e",
+          "scripts/frame-template.html": "82b828d8cb1551238550355eff264e065482272961457e226598b25f9fb9cf0a",
+          "scripts/helper.js": "e295414bfd3e8c96fa8b805bdff987d07df32499506bc371b91b67b89b89d7c3",
+          "scripts/server.cjs": "763abf96510e0b892a1141397b31aa82ef900cf87ed34dde94bc8782baf4a7ca",
+          "scripts/start-server.sh": "e017fb924d456497e1ebc903dd59e8f06dfaef922b436e5bd02f9c128b7a5048",
+          "scripts/stop-server.sh": "0b5ccbbd57f62d3ed88993f7940b5ee0e5c0fc9b21c550c623da4f6292e47daf",
+          "visual-companion.md": "508018aaf70a317f74b3c74e6c8f8f32aecf8f05765826fd909a26a1b3cd3cc9"
+        },
+        "path": "skills/brainstorming"
+      },
+      "verification-before-completion": {
+        "codex_metadata_sha256": "a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94",
+        "files": {
+          "SKILL.md": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3"
+        },
+        "path": "skills/verification-before-completion"
+      }
+    }
+  },
+  "phuryn/pm-skills": {
+    "commit": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
+    "license_sha256": "a2c922f9b81b4f40347ddfa79c38eda0f1278b5a6d108bd4099b4da254c774ee",
+    "skills": {
+      "opportunity-solution-tree": {
+        "codex_metadata_sha256": "a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94",
+        "files": {
+          "SKILL.md": "6b23e44a5ace86aa20d64cc130322265ace6a53a29831cc403b974098a379bcc"
+        },
+        "path": "pm-product-discovery/skills/opportunity-solution-tree"
+      },
+      "pre-mortem": {
+        "codex_metadata_sha256": "a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94",
+        "files": {
+          "SKILL.md": "0e5d92bdcf0e955be4c819d539b4de5054695b86ad465f4cdb03d4c8f7a0a3b9"
+        },
+        "path": "pm-execution/skills/pre-mortem"
+      },
+      "prioritize-assumptions": {
+        "codex_metadata_sha256": "a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94",
+        "files": {
+          "SKILL.md": "18160a0138c788790c9dd22995ffdcfac485c1f0599c170d8668678e59766073"
+        },
+        "path": "pm-product-discovery/skills/prioritize-assumptions"
+      },
+      "strategy-red-team": {
+        "codex_metadata_sha256": "a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94",
+        "files": {
+          "SKILL.md": "3758fcf6f2f2653721c9d58586f7816e17d47d4723b54a5d3457a6641d2663fc"
+        },
+        "path": "pm-execution/skills/strategy-red-team"
+      }
+    }
+  }
+}

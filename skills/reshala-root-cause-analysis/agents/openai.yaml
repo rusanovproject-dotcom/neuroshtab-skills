@@ -1,0 +1,6 @@
+interface:
+  display_name: "Решала · Найти причину сбоя"
+  short_description: "Помощник Решалы · Найти причину сбоя"
+  default_prompt: "Используй $reshala-root-cause-analysis, чтобы проверить мою задачу."
+policy:
+  allow_implicit_invocation: false
